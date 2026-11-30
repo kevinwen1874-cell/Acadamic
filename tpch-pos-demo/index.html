@@ -329,8 +329,8 @@
         <div class="promo" id="promoWrap"><div class="promoIn" id="promoIn">
         <!-- 理想版：活动横幅 -->
         <div class="act hidden" id="actBar">
-          <div class="k">TUESDAY ONLY · 逢二限定</div>
-          <h3>丸事星期二</h3>
+          <div class="k">WEEKEND ONLY · 週末限定</div>
+          <h3>丸事週末</h3>
           <p>指定振興丸類菜式<b>加量 2 粒</b>，價格不變；滿額再送限量「丸侠」。</p>
           <div class="m" id="actMascot"></div>
         </div>
@@ -531,7 +531,7 @@ function renderItems(){
         : '<div class="ord"><button class="rb" onclick="add(\'' + esc(it.n) + '\')">+</button></div>';
     }
     var addon = (MODE === 'ideal' && isBall(it) && !it.so && !it.sn)
-      ? '<div class="addon">逢星期二 · 加量 2 粒！價格不變！</div>' : '';
+      ? '<div class="addon">凡星期六、日 · 加量 2 粒！價格不變！</div>' : '';
     html += '<div class="it' + (it.so ? ' sold' : '') + '">'
       + '<div class="nm" onclick="openAtt(\'' + esc(it.n) + '\')"><strong>' + esc(it.n) + lbl + '</strong>'
       + (it.sn ? '<div class="sub">即將推出</div>' : '')
@@ -674,7 +674,7 @@ function openCart(){
     for (var k in CART) {
       var it = itemOf(k);
       html += '<div class="li"><div class="l">' + esc(k)
-        + (it && MODE === 'ideal' && isBall(it) ? '<em>逢星期二 · 丸類菜式加量 2 粒</em>' : '')
+        + (it && MODE === 'ideal' && isBall(it) ? '<em>凡星期六、日 · 丸類菜式加量 2 粒</em>' : '')
         + '</div><div class="r">$' + money(CART[k].p * CART[k].q)
         + '<div class="q">' + CART[k].q + ' × $' + esc(CART[k].p) + '</div></div></div>';
     }
@@ -769,7 +769,7 @@ function openAtt(name){
 function twBanner(){
   if (MODE !== 'ideal') return '';
   return '<div class="twb">' + mascot(34)
-    + '<div><b>丸事星期二</b><br>指定振興丸類菜式，逢二加量 2 粒，價格不變（加配的配料不計）。</div></div>';
+    + '<div><b>丸事週末</b><br>指定振興丸類菜式，凡星期六、日加量 2 粒，價格不變（加配的配料不計）。</div></div>';
 }
 
 function attBodyHTML(){
@@ -896,7 +896,7 @@ function commitAtt(){
   var tags = selTags();
   if (SETON) tags = tags.concat(selTags2());
   if (MODE === 'ideal' && /精選午餐/.test(ATTOPEN.c) && isBall(ATTOPEN))
-    tags.push({ n: '丸類加量 2 粒', add: '逢二免費' });
+    tags.push({ n: '丸類加量 2 粒', add: '週末免費' });
   var it = ATTOPEN, price = attAmount();
   if (!CART[it.n]) CART[it.n] = { p: price, q: 0 };
   CART[it.n].p = price;
@@ -935,8 +935,8 @@ function setMode(m){
   ['actBar','giftBar'].forEach(function(id){ el(id).classList.toggle('hidden', m !== 'ideal'); });
   el('launchArt').innerHTML = (m === 'ideal')
     ? '<div style="width:100%;height:100%;background:linear-gradient(160deg,#c0392b,#7a1010);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;text-align:center">'
-      + '<div style="font-size:11px;letter-spacing:3px;opacity:.85">TUESDAY ONLY</div>'
-      + '<div style="font-size:30px;font-weight:800;margin:6px 0 8px">丸事星期二</div>'
+      + '<div style="font-size:11px;letter-spacing:3px;opacity:.85">WEEKEND ONLY</div>'
+      + '<div style="font-size:30px;font-weight:800;margin:6px 0 8px">丸事週末</div>'
       + '<div style="font-size:13px;line-height:1.7;opacity:.95">指定振興丸類菜式加量 2 粒<br>滿 $88 送即食牛丸券 · 滿 $188 送「丸侠」</div>'
       + '<div style="margin-top:14px">' + mascot(96) + '</div></div>'
     : '<div class="adnote">（原系統此處為 9:16 廣告圖位置）</div>';

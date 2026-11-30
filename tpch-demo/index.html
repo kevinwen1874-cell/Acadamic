@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#C0392B">
-<title>掃碼點餐 · 丸事星期二｜大埔振興肉丸</title>
+<title>掃碼點餐 · 丸事週末｜大埔振興肉丸</title>
 <style>
   :root{
     --bg:#F7F4EF; --card:#FFFFFF; --ink:#2B2118; --muted:#8A7E70;
@@ -148,7 +148,7 @@
   <div class="demobar">
     <b>示範 DEMO</b><span style="opacity:.7">活動日切換</span>
     <div class="seg">
-      <button id="btnTue" class="on" onclick="setDay(true)">星期二（活動中）</button>
+      <button id="btnTue" class="on" onclick="setDay(true)">週末（活動中）</button>
       <button id="btnDay" onclick="setDay(false)">平日</button>
     </div>
   </div>
@@ -173,10 +173,10 @@
 
   <!-- ============ 活動橫幅（僅活動日顯示） ============ -->
   <div class="banner" id="banner">
-    <div class="kicker">TUESDAY ONLY · 逢二限定</div>
-    <h1>丸事星期二</h1>
+    <div class="kicker">WEEKEND ONLY · 週末限定</div>
+    <h1>丸事週末</h1>
     <p>指定振興丸類菜式<b>加量 2 粒</b>，價格不變；滿額再送限量「丸侠」。</p>
-    <div class="rule">逢星期二 11:00–21:00 · 每店每日限量</div>
+    <div class="rule">逢星期六、日 11:00–21:00 · 每店每日限量</div>
     <div class="mascot" id="mascotBig"></div>
   </div>
 
@@ -213,7 +213,7 @@
   <div id="listC"></div>
 
   <div class="note" id="noteRow">
-    <b>「丸事星期二」</b>為大埔振興肉丸與合作餐廳之聯合推廣活動。<br>
+    <b>「丸事週末」</b>為大埔振興肉丸與合作餐廳之聯合推廣活動。<br>
     贈品每日限量，送完即止；兌換券有效期 30 日，可於大埔振興門市、官網或 App 使用。
   </div>
 </div>
@@ -393,7 +393,7 @@ function renderMenu(){
       var q = CART[it.id] || 0;
       /* 「振興供應」徽章只在活動日出現 */
       var badges = (TUE && it.z) ? '<span class="badge">振興供應</span>' : '';
-      if (it.z && TUE) badges += '<span class="plus">週二 +2 粒</span>';
+      if (it.z && TUE) badges += '<span class="plus">週末 +2 粒</span>';
       var dTxt = (!TUE && it.dOff) ? it.dOff : it.d;
       return '<div class="item">'
         + '<div class="thumb">' + thumb(it) + '</div>'
@@ -430,7 +430,7 @@ function find(id){
 
 /* 活動日 / 平日 兩套頁面文案 */
 var COPY = {
-  tue: { title:'掃碼點餐 · 丸事星期二｜大埔振興肉丸', catA:'振興丸類 · 招牌' },
+  tue: { title:'掃碼點餐 · 丸事週末｜大埔振興肉丸', catA:'振興丸類 · 招牌' },
   day: { title:'掃碼點餐 · 發記潮式粉麵',           catA:'菜單' }
 };
 
@@ -447,7 +447,7 @@ function render(){
   document.getElementById('sealRow').style.display = TUE ? '' : 'none';
   document.getElementById('noteRow').style.display = TUE ? '' : 'none';
 
-  /* 橫幅 / 進度：只在星期二顯示 */
+  /* 橫幅 / 進度：只在活動日（週末）顯示 */
   document.getElementById('banner').style.display = TUE ? '' : 'none';
   document.getElementById('gifts').style.display  = TUE ? '' : 'none';
   if(TUE){
